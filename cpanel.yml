@@ -1,0 +1,5 @@
+deployment:
+  tasks:
+    - command: "git reset --hard"
+    - command: "git pull origin production"
+    - command: "echo Backend deployed successfully"
