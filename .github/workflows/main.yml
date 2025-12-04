@@ -1,44 +1,23 @@
-name: Deploy to cPanel
+name: FTP Deploy
 
 on:
   push:
     branches:
-      - main  
+      - main
 
 jobs:
-  deploy:
+  ftp-deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Setup Python (for Django)
-        uses: actions/setup-python@v4
+      - name: FTP Deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.6.0
         with:
-          python-version: '3.10'
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-  
-
-      - name: Deploy to cPanel via SCP
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          server: ${{secrets.FTP_SERVER}}
-          username: ${{secrets.FTP_USERNAME}}
-          password: ${{secrets.FTP_PASSWORD}}
-          source: "./"
-          target: "public_html"   
-
-      - name: Run commands via SSH (restart, migrations, collectstatic)
-        uses: appleboy/ssh-action@v0.1.7
-        with:
-          server: ${{secrets.FTP_SERVER}}
-          username: ${{secrets.FTP_USERNAME}}
-          password: ${{secrets.FTP_PASSWORD }}
-          script: |
-            cd public_html
-            python3 manage.py migrate --noinput
-            python3 manage.py collectstatic --noinput
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./        
+          server-dir: /        
