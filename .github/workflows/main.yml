@@ -26,18 +26,18 @@ jobs:
       - name: Deploy to cPanel via SCP
         uses: appleboy/scp-action@v0.1.7
         with:
-          server: ${{secrets.FTP8  SERVER}}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{secrets.FTP_SERVER}}
+          username: ${{secrets.FTP_USERNAME}}
+          password: ${{secrets.FTP_PASSWORD}}
           source: "./"
           target: "public_html"   
 
       - name: Run commands via SSH (restart, migrations, collectstatic)
         uses: appleboy/ssh-action@v0.1.7
         with:
-          server: ${{secrets.FTP8  SERVER}}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{secrets.FTP_SERVER}}
+          username: ${{secrets.FTP_USERNAME}}
+          password: ${{secrets.FTP_PASSWORD }}
           script: |
             cd public_html
             python3 manage.py migrate --noinput
